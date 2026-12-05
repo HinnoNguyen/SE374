@@ -67,19 +67,22 @@ chia ảnh bằng `--shard i/n` cho 4 tài khoản của nhóm. Chỉ thuê máy
 
 ## Công việc & phân công
 
+Chi tiết từng bước, kế hoạch thuyết trình và danh sách code cần kiểm tra: [`PHAN_CONG.md`](PHAN_CONG.md).
+Ký hiệu: **C** Cường · **H** Hương · **Q** Quân · **T** Thuận. Trạng thái: ✅ xong · 🟡 xong một phần · ⬜ chưa làm.
+
 | # | Công việc | Phụ trách | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|
 | 1 | Cài môi trường, chạy `scripts/smoke_test.py --with-yolo` | Cả nhóm | | ⬜ |
-| 2 | Tìm related works, điền `docs/related_works.md` | | | ⬜ |
-| 3 | Tải dữ liệu VinDr (Kaggle), kiểm tra file meta kích thước gốc | | 1 | ⬜ |
-| 4 | `convert_pretrained.py`, chạy thử `infer --limit 20` bằng B1/B2, **xem ảnh bằng mắt** | | 1 | ⬜ |
-| 5 | Kaggle: `run_experiment --experiment A_original` → commit `data/vindr_splits.csv`, `data/vindr_train_sizes.csv`, `results/` | | 3 | ⬜ |
-| 6 | Kaggle: `B1_rajaraman`, `B2_hmchuong` (chạy được song song trên 2 tài khoản, sau khi split đã commit) | | 4, 5 | ⬜ |
-| 7 | Đánh giá, so sánh mAP@50 / mAP@[0.5:0.95] theo bệnh, vẽ hình | | 6 | ⬜ |
-| 8 | (Tùy chọn) GL-LCM → B3 | | 6 | ⬜ |
-| 9 | (Tùy chọn) Tự train xóa xương → B4; PSNR/SSIM trên JSRT | | 6 | ⬜ |
-| 10 | App demo | | 6 | ⬜ |
-| 11 | Báo cáo + slide; đưa checkpoints lên GitHub Releases | Cả nhóm | 7 | ⬜ |
+| 2 | Tìm related works, điền `docs/related_works.md` | H (T hỗ trợ) | | 🟡 |
+| 3 | Tải dữ liệu VinDr (Kaggle), kiểm tra file meta kích thước gốc | C | 1 | ⬜ |
+| 4 | `convert_pretrained.py`, chạy thử `infer --limit 20` bằng B1/B2, **xem ảnh bằng mắt** | T (H hỗ trợ) | 1 | 🟡 (đã chuyển checkpoint) |
+| 5 | Kaggle: `run_experiment --experiment A_original` → commit `data/vindr_splits.csv`, `data/vindr_train_sizes.csv`, `results/` | C | 3 | ⬜ |
+| 6 | Kaggle: `B1_rajaraman`, `B2_hmchuong` (chạy được song song trên 2 tài khoản, sau khi split đã commit) | T: B1 · C: B2 | 4, 5 | ⬜ |
+| 7 | Đánh giá, so sánh mAP@50 / mAP@[0.5:0.95] theo bệnh, vẽ hình | H (T hỗ trợ) | 6 | ⬜ |
+| 8 | (Tùy chọn) GL-LCM → B3 | C (mỗi người 1 shard) | 6 | ⬜ |
+| 9 | (Tùy chọn) Tự train xóa xương → B4; PSNR/SSIM trên JSRT | Không giao (nếu dư thời gian) | 6 | ⬜ |
+| 10 | App demo | Q (toàn bộ) | 6 | ⬜ |
+| 11 | Báo cáo + slide; đưa checkpoints lên GitHub Releases | H báo cáo · T slide + thuyết trình · C Releases | 7 | ⬜ |
 
 ## Rủi ro & cách xử lý
 | Rủi ro | Cách xử lý |
