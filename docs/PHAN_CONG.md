@@ -9,11 +9,6 @@ Dựa trên bảng "Công việc & phân công" trong [`PLAN.md`](PLAN.md), gi�
 | **Q** | Nguyễn Đình Hoàng Quân | 23521261 | 23521261@gm.uit.edu.vn | **Toàn bộ app demo** |
 | **T** | Dương Quốc Thuận | 23521548 | 23521548@gm.uit.edu.vn | **Thuyết trình chính** + slide, chạy B1 |
 
-**Nguyên tắc chia việc**
-- **Q chỉ làm app** (#10), từ đầu đến cuối, kể cả phần app trong báo cáo và README.
-- **T thuyết trình chính.** Vì vậy T được giao những việc giúp hiểu rõ đề tài: tự xem ảnh xóa xương (#4), tự chạy một thí nghiệm (#6a), góp ý related works, rồi làm slide. Đến lúc thuyết trình T đã tự làm từng bước nên dễ nói và dễ trả lời câu hỏi.
-- **H nói 2 phần nhỏ** (related works, phân tích theo từng bệnh) vì đó là phần H trực tiếp làm. T nói phần còn lại.
-- Code nào chạy lỗi hoặc thấy nghi thì xử lý theo **mục 5** (Code chưa chạy thật / cần kiểm tra).
 
 **Ký hiệu trạng thái:** ✅ đã xong · 🟡 đang làm / xong một phần · ⬜ chưa làm
 
