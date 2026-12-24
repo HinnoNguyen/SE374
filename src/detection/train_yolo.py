@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import platform
+import shutil
 from pathlib import Path
 
 
@@ -33,7 +34,7 @@ def save_run_info(run_dir: Path, args: argparse.Namespace) -> None:
     }
     run_dir.mkdir(parents=True, exist_ok=True)
     with open(run_dir / "run_info.json", "w", encoding="utf-8") as f:
-        json.dump(info, f, indent=2)
+        json.dump(info, f, indent=2, default=str)
 
 
 def main() -> None:
@@ -49,6 +50,8 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--device", default=None, help="e.g. 0, mps or cpu (default: auto)")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--no-hsv", action="store_true", help="Preserve the meaning of fused channels")
+    ap.add_argument("--backup-dir", type=Path, help="Mirror best and last after each saved epoch")
     ap.add_argument("--fliplr", type=float, default=0.5)
     ap.add_argument("--mosaic", type=float, default=1.0)
     ap.add_argument("--cache", default="", choices=["", "ram", "disk"], help="cache images in RAM / on disk")
@@ -67,7 +70,7 @@ def main() -> None:
         kwargs = {"resume": True, "workers": args.workers}
         if args.device is not None:
             kwargs["device"] = args.device
-        YOLO(str(last)).train(**kwargs)
+        model = YOLO(str(last))
     else:
         save_run_info(run_dir, args)
         kwargs = dict(data=args.data, imgsz=args.imgsz, epochs=args.epochs, batch=args.batch,
@@ -76,7 +79,20 @@ def main() -> None:
                       mosaic=args.mosaic, cache=args.cache or False, plots=True)
         if args.device is not None:
             kwargs["device"] = args.device
-        YOLO(args.model).train(**kwargs)
+        if args.no_hsv:
+            kwargs.update(hsv_h=0.0, hsv_s=0.0, hsv_v=0.0)
+        model = YOLO(args.model)
+    if args.backup_dir:
+        def mirror(trainer):
+            for path in (trainer.best, trainer.last, trainer.csv):
+                if path.is_file():
+                    dest = args.backup_dir / path.relative_to(run_dir)
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    tmp = dest.with_suffix(".tmp")
+                    shutil.copyfile(path, tmp)
+                    tmp.replace(dest)
+        model.add_callback("on_model_save", mirror)
+    model.train(**kwargs)
     print(f"Done. Best weights: {run_dir}/weights/best.pt")
 
 

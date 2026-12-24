@@ -1,5 +1,7 @@
 # Kế hoạch đồ án
 
+**Đợt môn học 24/12/2026** · [Cường chạy cả ba lượt và bàn giao](../BAN_GIAO.md). Bảng dưới dành cho test nội bộ 2.250 ảnh.
+
 **Đề tài:** Bone Suppression in Chest X-rays for Improving Abnormality Detection on the VinDr-CXR Dataset
 
 **Câu hỏi nghiên cứu:** *Xóa bóng xương có giúp phát hiện bất thường trên ảnh X-quang ngực tốt hơn không, và với những loại bệnh nào?*
@@ -35,7 +37,7 @@ Tất cả dùng **cùng cách chia tập** (`data/vindr_splits.csv`) và **cùn
 | B1 | | | |
 | B2 | | | |
 
-Phân tích thêm theo từng loại bệnh (`results/detection/compare_*.md`). Dự đoán: nốt/khối, đông đặc, xơ phổi có thể tốt lên;
+Phân tích thêm theo từng loại bệnh (`results/course/seed42/compare_*.md`). Dự đoán: nốt/khối, đông đặc, xơ phổi có thể tốt lên;
 vôi hóa có thể tệ đi (bị xóa cùng xương); tim to, giãn động mạch chủ ít thay đổi.
 
 ## Mô hình có sẵn đã kiểm tra
@@ -47,23 +49,11 @@ vôi hóa có thể tệ đi (bị xóa cùng xương); tim to, giãn động m�
 | GL-LCM (MICCAI 2025) | Google Drive (VQGAN + UNet, bản SZCH-X-Rays và JSRT) | Chưa chạy | Cần Linux; README ghi GPU ≥ 32 GB; ~8,5 giây/ảnh với 50 bước. Chưa có script cho ảnh tùy ý |
 | BS-LDM (IEEE JBHI 2025) | Google Drive | Chưa chạy | 1000 bước, ~85 giây/ảnh → không thực tế cho cả VinDr |
 
-## Nền tảng chạy (đã thống nhất)
+## Nền tảng chạy và chi phí
 
-- **Toàn bộ train YOLO (A, B1, B2…) chạy trên Kaggle Notebook (T4), cùng cấu hình**, bằng `notebooks/vindr_experiments.ipynb`.
-  Không trộn máy: phần cứng khác nhau làm kết quả lệch, khi đó so sánh A với B mất ý nghĩa.
-- Máy cá nhân (Windows 4060 Ti, Mac M5 Pro): chạy thử `--limit`, xem ảnh xóa xương, phân tích kết quả, làm app.
-- Sau mỗi thí nghiệm: commit `results/` và `data/vindr_splits.csv`; `best.pt` lên GitHub Releases. Train xong không cần chạy lại.
+Cường dùng [script môn học](CHAY_MON_HOC.md) trên cùng GPU thuê. Giữ phân vùng của SE374_results/data/vindr_splits.csv và dùng đủ 15.000 ảnh. Chạy seed 42, tối đa 50 epoch cho mỗi cấu hình. B3, B4 và Fusion nằm ngoài đợt này.
 
-## Chi phí
-
-| Việc | Ước lượng trên RTX 4060 Ti 16 GB |
-|---|---|
-| Xóa xương B1, B2 cho ~6.500 ảnh | Vài phút đến vài chục phút |
-| Train 1 YOLO (yolo11s, imgsz 1024, 50 epoch) | Vài giờ. Muốn nhanh hơn: `--imgsz 640` (nhưng mọi thí nghiệm phải giống nhau) |
-| GL-LCM cho ~6.500 ảnh | ~15–30 giờ ở 50 bước. Thử giảm số bước LCM (8–10), chạy thử 20–50 ảnh trước |
-
-GL-LCM: nếu local không đủ VRAM thì dùng **Kaggle Notebook GPU miễn phí** (VinDr đã có sẵn trên Kaggle, không phải tải lên),
-chia ảnh bằng `--shard i/n` cho 4 tài khoản của nhóm. Chỉ thuê máy khi cả hai cách trên không được.
+Dự trù 7–8 giờ, khoảng 49.000–56.000đ nếu giá 7.000đ/giờ. Kiểm tra tốc độ thực tế và tự trả GPU sau khi xác nhận bản sao.
 
 ## Công việc & phân công
 
@@ -72,12 +62,13 @@ Ký hiệu: **C** Cường · **H** Hương · **Q** Quân · **T** Thuận. Tr�
 
 | # | Công việc | Phụ trách | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|
-| 1 | Cài môi trường, chạy `scripts/smoke_test.py --with-yolo` | Cả nhóm | | ⬜ |
+| 1 | Kiểm tra môi trường, GPU và dữ liệu bằng `train_course.sh --check` | C | | ⬜ |
 | 2 | Tìm related works, điền `docs/related_works.md` | H (T hỗ trợ) | | 🟡 |
 | 3 | Tải dữ liệu VinDr (Kaggle), kiểm tra file meta kích thước gốc | C | 1 | ⬜ |
-| 4 | `convert_pretrained.py`, chạy thử `infer --limit 20` bằng B1/B2, **xem ảnh bằng mắt** | T (H hỗ trợ) | 1 | 🟡 (đã chuyển checkpoint) |
-| 5 | Kaggle: `run_experiment --experiment A_original` → commit `data/vindr_splits.csv`, `data/vindr_train_sizes.csv`, `results/` | C | 3 | ⬜ |
-| 6 | Kaggle: `B1_rajaraman`, `B2_hmchuong` (chạy được song song trên 2 tài khoản, sau khi split đã commit) | T: B1 · C: B2 | 4, 5 | ⬜ |
+| 4 | Cường giữ 20 bộ ảnh A/B1/B2 để Thuận và Hương xem xét | C | 6 | ⬜ |
+| 5 | Chạy train_course.sh, kiểm tra A | C | 3 | ⬜ |
+| 6 | Cùng script chạy tiếp B1, B2, đánh giá, xuất bảng và đóng gói kết quả | C | 5 | ⬜ |
+
 | 7 | Đánh giá, so sánh mAP@50 / mAP@[0.5:0.95] theo bệnh, vẽ hình | H (T hỗ trợ) | 6 | ⬜ |
 | 8 | (Tùy chọn) GL-LCM → B3 | C (mỗi người 1 shard) | 6 | ⬜ |
 | 9 | (Tùy chọn) Tự train xóa xương → B4; PSNR/SSIM trên JSRT | Không giao (nếu dư thời gian) | 6 | ⬜ |

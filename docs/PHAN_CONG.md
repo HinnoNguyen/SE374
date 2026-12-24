@@ -1,18 +1,18 @@
 # Phân công công việc (4 thành viên)
 
-Dựa trên bảng "Công việc & phân công" trong [`PLAN.md`](PLAN.md), giữ nguyên số thứ tự #. Cột "Phụ trách" bên đó còn trống, file này điền vào.
+**[Đọc hướng dẫn bàn giao trước](../BAN_GIAO.md)**. Cường chạy toàn bộ A, B1, B2 theo [CHAY_MON_HOC.md](CHAY_MON_HOC.md). Bảng #5–7 theo dõi lượt đủ 15.000 ảnh.
 
 | Ký hiệu | Thành viên | MSSV | Email | Vai trò chính |
 |:--:|---|---|---|---|
-| **C** | Nguyễn Cao Cường | 24520237 | 24520237@gm.uit.edu.vn | Dữ liệu + chạy thí nghiệm trên Kaggle |
+| **C** | Nguyễn Cao Cường | 24520237 | 24520237@gm.uit.edu.vn | Chạy, kiểm tra và bàn giao cả A/B1/B2 |
 | **H** | Nguyễn Lan Hương | 23520588 | 23520588@gm.uit.edu.vn | Related works, phân tích kết quả, tổng hợp báo cáo |
 | **Q** | Nguyễn Đình Hoàng Quân | 23521261 | 23521261@gm.uit.edu.vn | **Toàn bộ app demo** |
-| **T** | Dương Quốc Thuận | 23521548 | 23521548@gm.uit.edu.vn | **Thuyết trình chính** + slide, chạy B1 |
+| **T** | Dương Quốc Thuận | 23521548 | 23521548@gm.uit.edu.vn | **Thuyết trình chính** + slide và ảnh minh họa |
 
 
 **Ký hiệu trạng thái:** ✅ đã xong · 🟡 đang làm / xong một phần · ⬜ chưa làm
 
-> Trạng thái cập nhật ngày 05/12/2026, dựa trên những gì đã có trong repo. Ai xong việc nào thì tự đổi ⬜ thành ✅ ở file này **và** ở bảng trong `PLAN.md`.
+> Trạng thái cập nhật ngày 24/12/2026, dựa trên những gì đã có trong repo. Ai xong việc nào thì tự đổi ⬜ thành ✅ ở file này **và** ở bảng trong `PLAN.md`.
 
 ---
 
@@ -21,7 +21,7 @@ Dựa trên bảng "Công việc & phân công" trong [`PLAN.md`](PLAN.md), gi�
 | Việc | Đầu ra | Hoàn thành |
 |---|---|:--:|
 | Chọn đề tài, chốt hướng làm theo góp ý giảng viên (dùng checkpoint có sẵn, đo mAP) | `README.md`, `docs/PLAN.md` | ✅ |
-| Viết toàn bộ code pipeline: xóa xương, chuẩn bị dữ liệu YOLO, train, đánh giá, so sánh | `src/`, `scripts/`, `notebooks/vindr_experiments.ipynb` | ✅ (mới chạy trên dữ liệu giả, **chưa** chạy trên VinDr thật) |
+| Viết toàn bộ code pipeline: xóa xương, chuẩn bị dữ liệu YOLO, train, đánh giá, so sánh | `src/`, `scripts/`, `notebooks/vindr_experiments.ipynb` | ✅ Đã có [lượt sơ bộ](../KET_QUA_THUC_NGHIEM.md), chờ lượt đầy đủ |
 | Chuyển checkpoint ResNet-BS (Rajaraman) và AE (hmchuong) sang PyTorch, kiểm tra khớp bản gốc (sai số < 1e-5) | `checkpoints/pretrained/*.pt` (không có trên git, tạo lại bằng `scripts/convert_pretrained.py`) | ✅ |
 | Danh sách tài liệu tham khảo + BibTeX | `docs/references.md`, `docs/references.bib` | ✅ |
 | Khung related works (từ khóa tìm kiếm, bảng A/B/C, vài dòng đầu) | `docs/related_works.md` | 🟡 (bảng C và phần kết luận còn trống) |
@@ -32,14 +32,15 @@ Dựa trên bảng "Công việc & phân công" trong [`PLAN.md`](PLAN.md), gi�
 
 | # | Công việc | Chính | Hỗ trợ | Phụ thuộc | Đầu ra bàn giao | Hoàn thành |
 |---|---|:--:|:--:|---|---|:--:|
-| 1 | Cài môi trường, chạy `python scripts/smoke_test.py --with-yolo` | Cả nhóm | | | Mỗi người báo "smoke test pass" trong nhóm chat | ⬜ |
+| 1 | Kiểm tra môi trường GPU bằng `bash scripts/train_course.sh --check` | **C** | | | Đủ dữ liệu và checkpoint | ⬜ |
 | 2 | Related works: hoàn thiện `docs/related_works.md` | **H** | T | | `docs/related_works.md`, cập nhật `references.bib` | 🟡 |
-| 3 | Tải VinDr (Kaggle), kiểm tra file meta kích thước gốc | **C** | | 1 | Dữ liệu chạy được; `data/vindr_train_sizes.csv` | ⬜ |
-| 4 | Xóa xương thử 20 ảnh bằng B1/B2, **xem ảnh bằng mắt**, nhận xét lệch miền | **T** | H | 1 | Ảnh trước/sau, 1 đoạn nhận xét (dùng luôn cho slide) | 🟡 (đã chuyển checkpoint, chưa chạy thử ảnh thật) |
-| 5 | Kaggle: thí nghiệm **A_original** → commit `data/vindr_splits.csv`, `data/vindr_train_sizes.csv`, `results/` | **C** | | 3 | File split trên git (**commit trước khi ai chạy B**) | ⬜ |
-| 6a | Kaggle: **B1_rajaraman** (xóa xương + YOLO) | **T** | C | 4, 5 | `results/detection/B1_rajaraman.csv`, `best.pt` | ⬜ |
-| 6b | Kaggle: **B2_hmchuong**, chạy song song với 6a trên tài khoản khác | **C** | | 4, 5 | `results/detection/B2_hmchuong.csv`, `best.pt` | ⬜ |
-| 7 | Đánh giá, `compare` mAP@50 / mAP@[0.5:0.95] theo bệnh, vẽ hình, phân tích | **H** | T | 6a, 6b | `results/detection/compare_*`, hình và đoạn phân tích | ⬜ |
+| 3 | Kiểm tra 15.000 PNG, train.csv và train_meta.csv | **C** | | 1 | Kết quả --check | ⬜ |
+| 4 | Giữ 20 bộ ảnh cùng mã từ lượt chạy để xem trước/sau | **C** | T, H | 6b | Ảnh giữ riêng, Thuận viết nhận xét | ⬜ |
+| 5 | Chạy train_course.sh cho A và kiểm tra split | **C** | | 3 | split.csv, A.csv, A_best.pt | ⬜ |
+| 6a | Cùng script chạy B1 | **C** | | 5 | B1.csv, B1_best.pt | ⬜ |
+| 6b | Cùng script chạy B2, kiểm tra và bàn giao | **C** | | 6a | B2.csv, B2_best.pt, SE374_KetQua.zip | ⬜ |
+
+| 7 | Phân tích bảng Cường đã xuất theo từng bệnh | **H** | T | 6b | `results/course/seed42/compare_*`, nhận xét | ⬜ |
 | 8 | (Tùy chọn) GL-LCM → B3, chia `--shard i/n` cho 4 tài khoản Kaggle | **C** | cả nhóm (mỗi người 1 shard) | 6 | Ảnh B3, kết quả B3 | ⬜ |
 | 9 | (Tùy chọn) Tự train xóa xương trên JSRT → B4; PSNR/SSIM | *Không giao* | | 6 | Chỉ làm nếu dư thời gian | ⬜ |
 | 10 | **App demo** (ảnh gốc vs ảnh xóa xương, vùng bất thường do YOLO phát hiện) | **Q** | | 6 (làm trước được bằng checkpoint xóa xương có sẵn) | App chạy được, hướng dẫn chạy trong README, video demo dự phòng | ⬜ |
@@ -51,17 +52,18 @@ Dựa trên bảng "Công việc & phân công" trong [`PLAN.md`](PLAN.md), gi�
 
 ## 3. Việc chi tiết của từng người
 
-### C: Nguyễn Cao Cường (dữ liệu + Kaggle)
+### C: Nguyễn Cao Cường (phụ trách toàn bộ lượt chạy trên GPU thuê)
 
 | Bước | Việc cụ thể | Hoàn thành |
 |---|---|:--:|
-| C1 | Chạy smoke test (#1) | ⬜ |
-| C2 | Tạo `kaggle.json`, bấm *Join competition* VinBigData, tải dữ liệu theo [`data/README.md`](../data/README.md) (#3) | ⬜ |
-| C3 | Kiểm tra file meta kích thước gốc, tạo `data/vindr_train_sizes.csv` (#3) | ⬜ |
-| C4 | Chạy `run_experiment.py --experiment A_original` trên Kaggle T4 (#5) | ⬜ |
-| C5 | **Commit ngay** `data/vindr_splits.csv`, `data/vindr_train_sizes.csv`, `results/`, rồi báo nhóm "split đã lên git" (#5) | ⬜ |
-| C6 | Chỉ cho T cách mở notebook Kaggle, gắn dataset, chạy B1 (hỗ trợ #6a) | ⬜ |
-| C7 | Chạy B2_hmchuong trên Kaggle, commit `results/` (#6b) | ⬜ |
+| C1 | Kiểm tra môi trường, ổ lưu và dữ liệu theo CHAY_MON_HOC.md (#1) | ⬜ |
+| C2 | Chuẩn bị dữ liệu VinDr theo [hướng dẫn chạy](CHAY_MON_HOC.md) | ⬜ |
+| C3 | Đối chiếu metadata và số ảnh 10.500 / 2.250 / 2.250 | ⬜ |
+| C4 | Dùng train_course.sh chạy A → B1 → B2 và đánh giá tự động | ⬜ |
+| C5 | Kiểm tra log và dùng pack_course.py tạo ZIP kết quả | ⬜ |
+| C6 | Tải bản sao về máy khác, mở kiểm tra, trả GPU và xác nhận ngừng tính phí | ⬜ |
+| C7 | Gửi ZIP nội bộ, điền link ở BAN_GIAO.md và đưa bảng tổng hợp vào results/course/seed42/ | ⬜ |
+
 | C8 | Đưa `best.pt` của A, B1, B2 lên GitHub Releases, điền link vào README (#11c) | ⬜ |
 | C9 | Viết phần báo cáo: dữ liệu, cách chia tập, cấu hình YOLO, môi trường chạy | ⬜ |
 | C10 | (Tùy chọn) GL-LCM → B3 (#8) | ⬜ |
@@ -70,13 +72,13 @@ Dựa trên bảng "Công việc & phân công" trong [`PLAN.md`](PLAN.md), gi�
 
 | Bước | Việc cụ thể | Hoàn thành |
 |---|---|:--:|
-| H1 | Chạy smoke test (#1) | ⬜ |
+| H1 | Chuẩn bị khung bảng kết quả | ⬜ |
 | H2 | Related works bảng A: tìm thêm bài dùng xóa xương cho **detection** (nốt phổi, tổn thương), kiểm tra lại trích dẫn Freedman 2011 (#2) | 🟡 |
 | H3 | Related works bảng C: các kết quả detection trên VinDr-CXR (bài báo, top giải Kaggle), ghi rõ mAP đo theo IoU nào (#2) | ⬜ |
 | H4 | Viết phần "Kết luận" của related works: đã có ai làm giống chưa, điểm mới của đồ án; gửi T đọc góp ý (#2) | ⬜ |
-| H5 | Giúp T chạy thử `infer --limit 20` (máy H đã có sẵn 2 checkpoint) (hỗ trợ #4) | ⬜ |
+| H5 | Cùng Thuận xem 20 bộ ảnh Cường đã xử lý | ⬜ |
 | H6 | Viết sẵn khung báo cáo + code vẽ hình trong lúc chờ kết quả A/B1/B2 | ⬜ |
-| H7 | Chạy `compare` cho AP50 và AP50_95, điền bảng kết quả trong `PLAN.md` (#7) | ⬜ |
+| H7 | Đọc bảng AP50 và AP50_95 do Cường xuất, điền bảng kết quả trong `PLAN.md` (#7) | ⬜ |
 | H8 | Phân tích theo từng bệnh: bệnh nào tốt lên, bệnh nào tệ đi, so với dự đoán trong `PLAN.md` (#7) | ⬜ |
 | H9 | Tổng hợp báo cáo từ phần của C, Q, T (#11a) | ⬜ |
 | H10 | Chuẩn bị nói 2 phần nhỏ khi thuyết trình (xem mục 4) | ⬜ |
@@ -93,7 +95,7 @@ Code dùng lại được:
 
 | Bước | Việc cụ thể | Hoàn thành |
 |---|---|:--:|
-| Q1 | Chạy smoke test (#1) | ⬜ |
+| Q1 | Kiểm tra môi trường app | ⬜ |
 | Q2 | Chọn framework, dựng khung app: tải ảnh lên (PNG/JPG/DICOM), hiển thị ảnh | ⬜ |
 | Q3 | Chọn mô hình xóa xương (B1 ResNet-BS / B2 AE), hiện **ảnh gốc và ảnh xóa xương cạnh nhau** (+ lớp xương nếu muốn) | ⬜ |
 | Q4 | Thêm thanh trượt so sánh hoặc chế độ phóng to để xem chi tiết | ⬜ |
@@ -110,12 +112,12 @@ Code dùng lại được:
 
 | Bước | Việc cụ thể | Hoàn thành |
 |---|---|:--:|
-| T1 | Chạy smoke test (#1) | ⬜ |
+| T1 | Xác nhận lịch báo cáo của nhóm | ⬜ |
 | T2 | Đọc `README.md`, `docs/PLAN.md`, tóm tắt bài [1] Rajaraman 2021 và [2] VinDr-CXR trong `docs/references.md` | ⬜ |
 | T3 | Đọc bản related works của H, góp ý (hỗ trợ #2) | ⬜ |
-| T4 | Chạy `infer --limit 20` bằng B1 và B2 (H giúp), **xem ảnh bằng mắt**, viết 1 đoạn nhận xét: xương mờ đi chưa, có mất chi tiết phổi không, có lệch miền không (#4) | ⬜ |
+| T4 | Nhận 20 bộ ảnh A/B1/B2 từ Cường. Nhận xét mức mờ xương, chi tiết phổi và khả năng lệch miền | ⬜ |
 | T5 | Chọn 2–3 cặp ảnh trước/sau đẹp nhất để đưa vào slide (#4) | ⬜ |
-| T6 | Sau khi C báo split đã lên git: chạy B1_rajaraman trên Kaggle bằng tài khoản của T, commit `results/` (#6a) | ⬜ |
+| T6 | Nhận biểu đồ từ Cường, đối chiếu với số Hương chốt, đưa vào slide (#7) | ⬜ |
 | T7 | Làm slide theo dàn ý ở mục 4 (#11b) | ⬜ |
 | T8 | Viết kịch bản nói, nhờ H và C đọc lại phần kỹ thuật | ⬜ |
 | T9 | Tập thuyết trình cả nhóm ít nhất 1 lần, bấm giờ | ⬜ |
@@ -130,7 +132,7 @@ Thời lượng tạm tính 15 phút; đổi theo yêu cầu của giảng viên
 | Phần | Nội dung | Người nói | Thời gian |
 |---|---|:--:|:--:|
 | 1 | Mở đầu: vấn đề xương sườn che tổn thương, câu hỏi nghiên cứu | **T** | 1,5' |
-| 2 | Related works: xóa xương đã giúp phân loại, chưa ai kiểm tra trên detection / VinDr | **H** | 2' |
+| 2 | Related works: xóa xương đã giúp phân loại, khoảng trống về detection trên VinDr theo tài liệu đã khảo sát | **H** | 2' |
 | 3 | Dữ liệu VinDr-CXR, 14 loại bất thường, cách chia tập | **T** | 1,5' |
 | 4 | Phương pháp: sơ đồ A / B1 / B2, 2 mô hình xóa xương, YOLO cùng cấu hình | **T** | 2,5' |
 | 5 | Ảnh trước/sau xóa xương, nhận xét lệch miền | **T** | 1' |
@@ -152,62 +154,20 @@ Thời lượng tạm tính 15 phút; đổi theo yêu cầu của giảng viên
 
 ---
 
-## 5. Code chưa chạy thật / cần kiểm tra
+## 5. Kiểm tra lượt chạy đầy đủ
 
-Code hiện mới được thử trên **dữ liệu giả** (`smoke_test.py`). Những chỗ dưới đây chưa chạy trên dữ liệu thật hoặc có khả năng lỗi. Người phụ trách bước đó chạy thử trước và ghi kết quả vào cột "Hoàn thành".
-
-| Code / bước | Vì sao nghi | Người kiểm tra | Hoàn thành |
-|---|---|:--:|:--:|
-| `scripts/smoke_test.py --with-yolo` | Chưa ai báo pass trên máy mình | Cả nhóm | ⬜ |
-| `scripts/download_data.py`, `scripts/dicom_sizes.py` | Chưa chạy với dữ liệu VinDr thật; tên thư mục dataset trên Kaggle có thể khác | C | ⬜ |
-| `run_experiment.py --auto-find /kaggle/input` | Tự dò đường dẫn dữ liệu; nếu Kaggle đổi tên thư mục sẽ báo không tìm thấy, khi đó truyền tay `--csv`, `--images-dir` | C | ⬜ |
-| Thời gian train trên Kaggle | yolo11s, imgsz 1024, 50 epoch có thể vượt giới hạn 12 giờ/phiên của Kaggle: cần chạy tiếp bằng `--resume` | C, T | ⬜ |
-| `convert_pretrained.py --which hmchuong` trên Kaggle | Cần TensorFlow. Nếu lỗi: tải 2 file `.pt` từ máy H lên Kaggle thành dataset riêng tư rồi truyền `--bs-ckpt` | C | ⬜ |
-| `src/bone_suppression/infer.py` trên ảnh VinDr | Mới tái tạo đúng ảnh mẫu của tác giả; chưa xem kết quả trên ảnh Việt Nam (chính là #4) | T, H | ⬜ |
-| `src/detection/compare.py`, `evaluate_yolo.py` | Chưa có kết quả thật để chạy | H | ⬜ |
-| `src/detection/make_fused.py` (thí nghiệm C, tùy chọn) | Chưa dùng trong kế hoạch chính | Không ưu tiên | ⬜ |
-| GL-LCM (B3, tùy chọn) | **Chưa có script** cho ảnh tùy ý; README tác giả yêu cầu GPU ≥ 32 GB | C | ⬜ |
-| App demo | Chưa có | Q | ⬜ |
-
-**Khi gặp lỗi hoặc thấy nghi**
-1. Ghi lại lệnh đã chạy, toàn bộ thông báo lỗi, máy/nền tảng (Windows, Mac, Kaggle) và gửi vào nhóm chat. Người phụ trách bước đó xem trước.
-2. Lỗi của checkpoint hoặc code gốc của tác giả (Rajaraman, hmchuong, GL-LCM): đọc mục *Issues* trên GitHub của tác giả, chưa có thì mở issue mới.
-3. Nếu thấy nghi về **phương pháp** (cách chia tập, cách đo, kết quả bất thường như mAP giảm mạnh ở mọi bệnh) hoặc nhóm không tự giải quyết được: **mail hỏi thầy Bùi Cao Doanh (doanhbc@uit.edu.vn)**. Gom nhiều câu hỏi vào một mail, mỗi câu kèm bằng chứng (lệnh, lỗi, số liệu).
-
-Mẫu mail:
-
-```
-Tiêu đề: [SE374.R11] Nhóm <...> – Hỏi về <vấn đề ngắn gọn>
-
-Em chào thầy,
-Em là <tên>, MSSV <...>, nhóm đề tài "Bone Suppression in Chest X-rays for Improving Abnormality Detection on VinDr-CXR".
-Nhóm em đang gặp vấn đề ở bước <...>:
-- Đã làm: <lệnh / cách làm>
-- Kết quả: <lỗi hoặc số liệu, đính kèm ảnh chụp nếu có>
-- Nhóm đã thử: <...>
-Nhóm em muốn hỏi thầy: <câu hỏi cụ thể>.
-Em cảm ơn thầy.
-```
-
----
+- Cường kiểm tra cấu hình, dữ liệu, GPU và ổ sao lưu. Bản môn học đã được kiểm tra luồng điều phối bằng mô phỏng. Chưa xác nhận chạy đủ 15.000 ảnh.
+- Cường ghi lại bước đang chạy, lỗi và vị trí checkpoint nếu bị ngắt. Xem [hướng dẫn khôi phục và bàn giao](../BAN_GIAO.md).
+- Hương kiểm tra dòng ALL và hai chỉ số trên cùng tập test. Quân kiểm tra ba checkpoint đúng đầu vào. Thuận kiểm tra số trên slide khớp báo cáo.
 
 ## 6. Thứ tự và mốc phối hợp
 
-| Mốc | Việc | Ai |
-|---|---|---|
-| **Tuần 1** | Cả nhóm làm #1. Song song: C làm #3; H làm #2; T đọc tài liệu (T2) và chạy #4 cùng H; **Q dựng app với 2 checkpoint xóa xương có sẵn (Q2–Q4)** | Cả nhóm |
-| **Tuần 2** | C chạy A (#5) và **commit `data/vindr_splits.csv`** ngay khi xong. T và C chỉ bắt đầu #6a/#6b sau mốc này. Q làm tiếp app, H viết khung báo cáo | C → T, C |
-| **Tuần 3** | T chạy B1, C chạy B2 song song. H chuẩn bị code vẽ hình. Q hoàn thiện giao diện, viết README phần app | T, C, H, Q |
-| **Tuần 4** | H làm #7. Q gắn `best.pt` vào app (Q5–Q6). T làm slide. C đưa checkpoint lên Releases | Cả nhóm |
-| **Trước hạn nộp 1 tuần** | Hoàn thiện báo cáo (H), slide (T), video demo (Q). **Tập thuyết trình cả nhóm** | Cả nhóm |
+Trong lúc Cường chạy, Hương làm related works, Quân dựng giao diện, Thuận chuẩn bị slide phương pháp. Khi Cường giao ZIP, cả ba làm song song theo [bảng nhận việc](../BAN_GIAO.md). Trước báo cáo, Thuận tổ chức chạy thử demo và tập nói đủ 15 phút.
 
-Tuần chỉ là gợi ý; điều chỉnh theo hạn nộp của giảng viên.
+## Quy tắc chung
 
-## Quy tắc chung (từ README / PLAN)
+- Chỉ đưa bảng tổng hợp và biểu đồ so sánh vào results/course/seed42/. Cường cập nhật link checkpoint trong README.
 
-- Mọi thí nghiệm YOLO chạy trên **cùng nền tảng (Kaggle T4)** với **cùng cấu hình** `--model --imgsz --epochs --batch`. Không trộn máy.
-- Dùng chung **một** cách chia tập: `data/vindr_splits.csv` (C tạo, mọi người dùng, không tự tạo lại).
-- Commit `results/` và file split lên git. `best.pt` và `checkpoints/*.pt` lên GitHub Releases, không commit vào git.
 - **Không** commit ảnh hay CSV dữ liệu VinDr (giấy phép cấm chia sẻ lại).
 - Làm trên nhánh riêng, mở PR vào `dev`; mỗi người chỉ sửa phần của mình để tránh xung đột.
 - Xong việc nào thì đổi ⬜ thành ✅ ở file này và ở bảng trong `PLAN.md`.

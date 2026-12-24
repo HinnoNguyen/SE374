@@ -10,6 +10,9 @@
 
 
 ## BẢNG MỤC LỤC
+* [Bắt đầu tại đây · Cường chạy và bàn giao A/B1/B2, nhóm nhận kết quả](BAN_GIAO.md)
+* [Chạy riêng phần môn học A, B1, B2](docs/CHAY_MON_HOC.md)
+* [Chạy thực nghiệm A, B1, B2, C0, C1, C2 trên GPU thuê](docs/CHAY_GPU.md)
 * [ Giới thiệu môn học](#gioithieumonhoc)
 * [ Giảng viên hướng dẫn](#giangvien)
 * [ Thành viên nhóm](#thanhvien)
@@ -190,7 +193,7 @@ Trọng số **không** commit vào git (quá nặng). Sau khi train xong, đưa
 |---|---|---|
 | Xóa xương có sẵn (ResNet-BS, AE) | `checkpoints/pretrained/*.pt` | Tạo lại bằng `scripts/convert_pretrained.py` |
 | Xóa xương tự train (tùy chọn) | `checkpoints/bone_suppression/<model>/best.pt` | *(cập nhật)* |
-| YOLO A / B1 / B2 / … | `runs/vindr/<run>/weights/best.pt` | *(cập nhật)* |
+| YOLO A / B1 / B2 | `weights/{A,B1,B2}_best.pt` trong gói kết quả | Cường điền link Releases sau khi chạy |
 
 #### 🖥️ Ứng dụng demo
 *(Đang phát triển, do thành viên khác phụ trách.)*
