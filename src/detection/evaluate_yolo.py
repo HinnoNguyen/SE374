@@ -25,6 +25,7 @@ def main() -> None:
     ap.add_argument("--conf", type=float, default=0.001)
     ap.add_argument("--iou", type=float, default=0.6, help="NMS IoU")
     ap.add_argument("--device", default=None)
+    ap.add_argument("--save-json", action="store_true")
     ap.add_argument("--out", required=True, help="output CSV")
     args = ap.parse_args()
 
@@ -33,7 +34,7 @@ def main() -> None:
     model = YOLO(args.weights)
     kwargs = dict(data=args.data, split=args.split, imgsz=args.imgsz, batch=args.batch,
                   conf=args.conf, iou=args.iou, plots=True, project=str(Path(args.out).parent / "val_plots"),
-                  name=Path(args.out).stem, exist_ok=True)
+                  name=Path(args.out).stem, exist_ok=True, save_json=args.save_json)
     if args.device is not None:
         kwargs["device"] = args.device
     metrics = model.val(**kwargs)
